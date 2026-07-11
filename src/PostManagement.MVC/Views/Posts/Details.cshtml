@@ -1,0 +1,34 @@
+@model PostManagement.MVC.Models.PostViewModel
+@using PostManagement.MVC.Services
+@{
+    ViewBag.Title = Model.Title;
+    var session = SessionTokenStore.Current;
+    var canManage = session != null && (session.UserId == Model.AuthorId || (session.Role ?? "").ToLowerInvariant() == "admin");
+}
+
+<article>
+    <div class="d-flex justify-content-between align-items-start mb-3">
+        <div>
+            <h2>@Model.Title</h2>
+            <p class="text-muted mb-0">
+                By @Model.AuthorUsername on @Model.CreatedAt.ToString("dd MMM yyyy HH:mm")
+                @if (Model.UpdatedAt.HasValue)
+                {
+                    <span> | Updated @Model.UpdatedAt.Value.ToString("dd MMM yyyy HH:mm")</span>
+                }
+            </p>
+        </div>
+        <div>
+            @Html.ActionLink("Back", "Index", "Posts", null, new { @class = "btn btn-outline-secondary btn-sm" })
+            @if (canManage)
+            {
+                @Html.ActionLink("Edit", "Edit", "Posts", new { id = Model.Id }, new { @class = "btn btn-outline-primary btn-sm" })
+                @Html.ActionLink("Delete", "Delete", "Posts", new { id = Model.Id }, new { @class = "btn btn-outline-danger btn-sm" })
+            }
+        </div>
+    </div>
+
+    <div class="post-body">
+        @Html.Raw(HttpUtility.HtmlEncode(Model.Content).Replace("\n", "<br />"))
+    </div>
+</article>

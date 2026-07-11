@@ -1,0 +1,39 @@
+@model IEnumerable<PostManagement.MVC.Models.PostViewModel>
+@using PostManagement.MVC.Services
+@{
+    ViewBag.Title = "Posts";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0">Posts</h2>
+    @if (SessionTokenStore.IsAuthenticated)
+    {
+        @Html.ActionLink("New Post", "Create", "Posts", null, new { @class = "btn btn-primary" })
+    }
+</div>
+
+@if (ViewBag.ErrorMessage != null)
+{
+    <div class="alert alert-danger">@ViewBag.ErrorMessage</div>
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No posts found.</div>
+}
+else
+{
+    <div class="list-group">
+        @foreach (var post in Model)
+        {
+            <a class="list-group-item list-group-item-action" href="@Url.Action("Details", "Posts", new { id = post.Id })">
+                <div class="d-flex w-100 justify-content-between">
+                    <h5 class="mb-1">@post.Title</h5>
+                    <small>@post.CreatedAt.ToString("dd MMM yyyy")</small>
+                </div>
+                <p class="mb-1 post-preview">@post.Content</p>
+                <small>By @post.AuthorUsername</small>
+            </a>
+        }
+    </div>
+}

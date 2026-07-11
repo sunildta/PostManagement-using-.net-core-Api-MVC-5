@@ -1,0 +1,35 @@
+@model PostManagement.MVC.Models.LoginViewModel
+@{
+    ViewBag.Title = "Login";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <h2>Login</h2>
+
+        @using (Html.BeginForm("Login", "Account", new { returnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { @class = "mt-4" }))
+        {
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.UsernameOrEmail, new { @class = "form-label" })
+                @Html.TextBoxFor(m => m.UsernameOrEmail, new { @class = "form-control", autocomplete = "username" })
+                @Html.ValidationMessageFor(m => m.UsernameOrEmail, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.Password, new { @class = "form-label" })
+                @Html.PasswordFor(m => m.Password, new { @class = "form-control", autocomplete = "current-password" })
+                @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+            </div>
+
+            <button type="submit" class="btn btn-primary">Login</button>
+            @Html.ActionLink("Create account", "Register", "Account", null, new { @class = "btn btn-link" })
+        }
+    </div>
+</div>
+
+@section scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

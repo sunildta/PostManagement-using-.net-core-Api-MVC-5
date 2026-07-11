@@ -1,0 +1,17 @@
+@model PostManagement.MVC.Models.PostViewModel
+@{
+    ViewBag.Title = "Delete Post";
+}
+
+<h2>Delete Post</h2>
+
+<div class="alert alert-warning">
+    Are you sure you want to delete <strong>@Model.Title</strong>?
+</div>
+
+@using (Html.BeginForm("Delete", "Posts", new { id = Model.Id }, FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    <button type="submit" class="btn btn-danger">Delete</button>
+    @Html.ActionLink("Cancel", "Details", "Posts", new { id = Model.Id }, new { @class = "btn btn-link" })
+}

@@ -1,0 +1,11 @@
+@model PostManagement.MVC.Models.PostFormViewModel
+@{
+    ViewBag.Title = "Edit Post";
+}
+
+<h2>Edit Post</h2>
+@Html.Partial("_PostForm", Model)
+
+@section scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
