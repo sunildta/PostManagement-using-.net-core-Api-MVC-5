@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/database/">
+    <File Path="database/01_CreateDatabase.sql" />
+    <File Path="database/02_CreateTable.sql" />
+    <File Path="database/03_CreateIndexes.sql" />
+  </Folder>
+  <Project Path="src/PostManagement.Api/PostManagement.Api.csproj" Id="fdf02fc4-8635-48e4-b569-1a8cf4efbfc2" />
+  <Project Path="src/PostManagement.Application/PostManagement.Application.csproj" />
+  <Project Path="src/PostManagement.Domain/PostManagement.Domain.csproj" />
+  <Project Path="src/PostManagement.Infrastructure/PostManagement.Infrastructure.csproj" />
+  <Project Path="src/PostManagement.MVC/PostManagement.MVC.csproj" Id="34d2a8d6-b26c-46e7-9930-9d70006c2d7f" />
+</Solution>

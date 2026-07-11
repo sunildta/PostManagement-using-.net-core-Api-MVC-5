@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "src\\PostManagement.Api\\PostManagement.Api.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "src\\PostManagement.MVC\\PostManagement.MVC.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]
